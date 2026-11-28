@@ -208,6 +208,22 @@ html[data-un="sul"] .troca-bola { transform: translateX(100%); }
 .apps-passos b { color: #fff; }
 .apps-passos .btn { justify-self: start; }
 
+/* assinar online (linha nos planos) */
+.assinar-linha { margin-top: 16px !important; text-align: center; color: var(--cinza); font-size: .95rem; }
+.assinar-linha a { color: var(--acc); font-weight: 800; text-decoration: none; border-bottom: 1px solid rgba(var(--acc-rgb), .4); transition: color .5s; }
+.assinar-linha a:hover { border-bottom-color: var(--acc); }
+.assinar-linha:empty { display: none; }
+
+/* já é aluno */
+.aluno { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.aluno-card { background: var(--noite-2); border: 1px solid var(--linha); border-radius: 22px; padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 12px; transition: border-color .3s, transform .3s var(--ease); }
+.aluno-card:hover { border-color: rgba(var(--acc-rgb), .5); transform: translateY(-4px); }
+.aluno-card svg { width: 40px; height: 40px; stroke: var(--acc); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(var(--acc-rgb), .7)); transition: stroke .5s; }
+.aluno-card h3 { font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.2; }
+.aluno-card p { margin: 0; color: var(--cinza); font-size: .95rem; line-height: 1.5; flex: 1; }
+.aluno-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.aluno-btns .btn { flex: 1 1 auto; min-height: 46px; padding: 0 16px; font-size: .9rem; }
+
 /* exclusive */
 .exclusive { background: radial-gradient(1200px 600px at 80% 10%, rgba(var(--acc-rgb), .16), transparent 60%), var(--noite); }
 .excl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(30px, 6vw, 80px); align-items: center; }
@@ -340,12 +356,15 @@ html[data-un="sul"] .melhor .sobre { color: #4f7a00; }
   .aulas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .aula-card { aspect-ratio: 4 / 4.2; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .menu-btn { display: block; }
   .menu { position: fixed; inset: 72px 0 auto 0; flex-direction: column; gap: 0; background: rgba(7, 6, 11, .97); backdrop-filter: blur(16px); padding: 6px 20px 18px; border-bottom: 1px solid var(--linha); transform: translateY(-10px); opacity: 0; visibility: hidden; transition: all .3s var(--ease); }
   .menu.aberto { transform: none; opacity: 1; visibility: visible; }
   .menu a { padding: 15px 0; font-size: 1.15rem; border-bottom: 1px solid var(--linha); color: var(--txt); }
   .topo.menu-aberto { background: rgba(7, 6, 11, .97); }
+}
+@media (max-width: 900px) {
+  .aluno { grid-template-columns: minmax(0, 1fr); }
   .sec-cab-lado, .excl, .melhor-in, .aula, .faq-grid, .unids, .dep-cab, .apps { grid-template-columns: minmax(0, 1fr); }
   .excl-foto { aspect-ratio: 16 / 11; }
   .melhor-fotos { max-width: 520px; width: 100%; }

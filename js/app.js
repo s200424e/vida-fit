@@ -63,6 +63,31 @@
       </div>`;
   }
 
+  /* ---------- já é aluno: app, grupo VIP, assinar online ---------- */
+  const ehIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const ICA = {
+    app: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 6h4M9.5 11h5M9.5 14h3"/>',
+    vip: '<path d="M4 18l1.2-3.6A7.5 7.5 0 1 1 8 17.5z"/><path d="M9 10h6M9 13h4"/>',
+    cartao: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  };
+  function desenhaAluno() {
+    const box = $("#alunoCards"), A = V.aluno; if (!box || !A) return;
+    const u = UN[un] || UN.norte;
+    $("#alunoUn").textContent = u.nome;
+    const lojas = [["Android", A.appAndroid, !ehIos], ["iPhone", A.appIos, ehIos]].sort((a, b) => b[2] - a[2]);
+    const cards = [
+      { ic: "app", t: `App ${A.appNome}`, d: "Sua ficha de treino no celular, lembrete de água e reserva de aula. Entre com o e-mail cadastrado na recepção.",
+        btns: lojas.map(([n, l, rec]) => `<a class="btn ${rec ? "btn-acc" : "btn-vidro"}" href="${esc(l)}" target="_blank" rel="noopener">${n}</a>`).join("") },
+      A.grupoVip && { ic: "vip", t: "Grupo VIP no WhatsApp", d: "Promoções, avisos de feriado e novidades das duas unidades antes de todo mundo.",
+        btns: `<a class="btn btn-vidro" href="${esc(A.grupoVip)}" target="_blank" rel="noopener">Entrar no grupo</a>` },
+      u.assinar && { ic: "cartao", t: "Assine ou renove online", d: "Escolha o plano e pague pelo sistema da própria academia, sem fila na recepção.",
+        btns: `<a class="btn btn-vidro" href="${esc(u.assinar)}" target="_blank" rel="noopener">Assinar na ${esc(u.curto)}</a>` },
+    ].filter(Boolean);
+    box.innerHTML = cards.map((c) => `<article class="aluno-card"><svg viewBox="0 0 24 24" aria-hidden="true">${ICA[c.ic]}</svg><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><div class="aluno-btns">${c.btns}</div></article>`).join("");
+    const linha = $("#assinarLinha");
+    if (linha) linha.innerHTML = u.assinar ? `Prefere fechar sozinho? <a href="${esc(u.assinar)}" target="_blank" rel="noopener">Assine online na unidade ${esc(u.nome)} →</a>` : "";
+  }
+
   /* ---------- unidade escolhida ---------- */
   let un = localStorage.getItem("vf-unidade") || "norte";
   if (!UN[un]) un = "norte";
@@ -80,6 +105,7 @@
     m.title = `Mapa da Vida Fit ${UN[un].nome}`;
     if (passe) passe.marcaUn();
     desenhaApps();
+    desenhaAluno();
     const neon = $("[data-neon]"); neon.classList.remove("ligando"); void neon.offsetWidth; neon.classList.add("ligando");
     if (avisar) toast(`Unidade ${UN[un].nome} selecionada`);
   }

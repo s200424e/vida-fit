@@ -23,6 +23,7 @@ window.VF = {
       maps: "https://maps.app.goo.gl/yruE1aXgduVmfaWy9",
       fachada: "https://cdn1.pactorian.net/d2457895750a09682bead86334cf02dc/HCCDMC2lha83Tv8xJmPKdznYsZq3lo3Hl@Yr8*q@0I4=/mdt2s2IwzZS9c7WAxlKrcw==.jpg",
       cor: "#9d5cff",
+      assinar: "https://vendas.online.sistemapacto.com.br/planos?un=1&k=d2457895750a09682bead86334cf02dc",
       destaque: "Fachada em neon roxo e salão em dois andares.",
     },
     sul: {
@@ -38,6 +39,7 @@ window.VF = {
       maps: "https://www.google.com/maps/search/?api=1&query=Vida+Fit+Academia+QNN+08+Ceil%C3%A2ndia+Sul",
       fachada: "https://cdn1.pactorian.net/d2457895750a09682bead86334cf02dc/HCCDMC2lha83Tv8xJmPKdznYsZq3lo3Hl@Yr8*q@0I4=/plzjeUJJ5LnUWx8VpJt9BA==.jpg",
       cor: "#b8f23f",
+      assinar: "https://vendas.online.sistemapacto.com.br/planos?un=2&k=d2457895750a09682bead86334cf02dc", // pede CPF antes de mostrar os planos
       destaque: "Prédio de vários andares todo contornado em LED.",
     },
   },
@@ -62,6 +64,15 @@ window.VF = {
   ],
   planosObs: "Planos de 12 meses no cartão, sem taxa de adesão. Valores da unidade Norte.",
   apps: ["Wellhub", "TotalPass"],
+
+  // Para quem já é aluno (do Linktree deles). O botão "App Treino" do Linktree leva ao site comercial
+  // do Pacto, não ao app: aqui vão os links certos das lojas.
+  aluno: {
+    appNome: "Treino",
+    appAndroid: "https://play.google.com/store/apps/details?id=com.pacto",
+    appIos: "https://apps.apple.com/br/app/treino/id862662527",
+    grupoVip: "https://bit.ly/3BdJHv8", // convite do grupo de WhatsApp (CONFIRMAR se continua ativo)
+  },
 
   // Do contrato da academia ("taxa de manutenção"): o que o aluno tem.
   beneficios: [

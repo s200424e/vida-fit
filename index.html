@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilo.css?v=3">
+  <link rel="stylesheet" href="css/estilo.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,6 +48,7 @@
       <a href="#coletivas">Aulas</a>
       <a href="#planos">Planos</a>
       <a href="#exclusive">Exclusive</a>
+      <a href="#aluno">Sou aluno</a>
       <a href="#unidades">Unidades</a>
     </nav>
     <div class="troca" role="radiogroup" aria-label="Unidade">
@@ -135,6 +136,7 @@
         <button type="button" role="radio" data-ver="dia" aria-checked="false">Por dia</button>
       </div>
       <div class="planos" id="planosLista"></div>
+      <p class="assinar-linha" id="assinarLinha"></p>
       <div class="apps" id="apps"></div>
     </section>
 
@@ -207,6 +209,18 @@
       <div class="dep-faixa"><div class="dep-trilho" id="depTrilho"></div></div>
     </section>
 
+    <!-- 9b. JÁ É ALUNO -->
+    <section class="sec" id="aluno">
+      <header class="sec-cab sec-cab-lado">
+        <div>
+          <p class="sobre">Já é Vida Fit?</p>
+          <h2 class="h-neon">Tudo de aluno <span>num lugar só.</span></h2>
+        </div>
+        <p class="sec-txt">Treino no celular, avisos em primeira mão e renovação sem fila. Os links valem para a unidade <b id="alunoUn">Norte</b>.</p>
+      </header>
+      <div class="aluno" id="alunoCards"></div>
+    </section>
+
     <!-- 10. UNIDADES -->
     <section class="sec" id="unidades">
       <header class="sec-cab">
@@ -256,7 +270,7 @@
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/dados.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/dados.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
